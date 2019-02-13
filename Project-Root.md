@@ -16,9 +16,9 @@ https://github.com/vim/vim/issues/3573#issuecomment-433705924
 
   从当前文件所在目录往上搜索，直到碰到存在 `rootmarker` 定义的目录名称，比如 `.vimprj`：
 
-      let v:rootdir = fnamemodify(find(&rootmarker, '.;'), ':h')
+      let v:projectroot = fnamemodify(find(&rootmarker, '.;'), ':h')
 
-  每个文件再打开的时候由 vim 用上述方法自动搜索它所属的根目录，并且写到 `v:rootdir` 变量中（该变量每个 buffer 都不相同），如果找不到，就为空字符串。如果文件打开的时候没有找到 `.vimprj` 但是用户后来在文件所在目录创建了 `.vimprj` 文件夹，那么关闭再打开的时候这个值就有了。
+  每个文件再打开的时候由 vim 用上述方法自动搜索它所属的根目录，并且写到 `v:projectroot` 变量中（该变量每个 buffer 都不相同），如果找不到，就为空字符串。如果文件打开的时候没有找到 `.vimprj` 但是用户后来在文件所在目录创建了 `.vimprj` 文件夹，那么关闭再打开的时候这个值就有了。
 
   插件可以根据这个值，来做一些和项目相关的事情，比如在同一个项目内 grep，或者搜索文件，生成 tag。
 
@@ -26,9 +26,33 @@ https://github.com/vim/vim/issues/3573#issuecomment-433705924
 
   如果一个项目的 `.vimprj` 目录中存在 `local.vim`，那么打开任何该目录下面的文件，都会自动去 source 一下该 `local.vim`。
 
+- Buffer 变量：
+
+  打开项目内的任何一个文件，一些 `b:_project_` 开头的变量会被初始化：
+
+  - `b:_project_root`: 等同于 `v:projectroot` 
+  - `b:_project_object`: 指向一个全项目共用的字典，可以保存项目相关的 key/value。
+
+  如果 vim 可以进一步修改的话，最好是提供 `p:` 开头的变量作用域。
+
+- 老版本 Vim 的支持：
+
+  对于一个独立插件，并不需要最新版本的 vim 才能工作，如果是老版本的 vim，可以通过下面几句：
+
+      if !exists('g:rootmarker')
+          let g:rootmarker = exists('+rootmarker')? &rootmarker : ".vimprj"
+      endif
+      if !exists('v:projectroot')
+          let b:_project_root = fnamemodify(find(g:rootmarker, '.;'), ':h')
+      else
+          let b:_project_root = v:projectroot
+      endif
+
+  进行初始化，进而在新老版本 vim 中支持同样一种约定，插件涉及到和项目相关的配置或者数据，应该放到 `.vimprj` 下面
+
 - 文件列表：
 
-  项目的 `.vimprj` 目录中可以存在一个名为 `filelist.txt` 的文件，用来描述该项目里有哪些文件，每个文件一行，使用相对路径（相对于根目录）：
+  项目的 `.vimprj` 目录中可以存在一个名为 `filelist` 的文件，用来描述该项目里有哪些文件，每个文件一行，使用相对路径（相对于根目录）：
       src/hello.py
       src/world.py
       src/module/xp.py
@@ -36,5 +60,14 @@ https://github.com/vim/vim/issues/3573#issuecomment-433705924
   该文件不是必须的，如果不存在的话，相当于项目目录下面所有文件都属于 “项目文件”
 
   该文件不支持通配符（便于当作参数传给其他工具），但是可以由一些命令帮助快速添加。
+
     
-  
+- 约定文件：
+
+  项目的 `.vimprj` 下面还有一些约定配置文件：
+
+  - `ctags.rc`: 本项目生成 ctags 时候的命令行参数
+  - `gtags.rc`: 本项目生成 gtags 时候的命令行参数
+  - `cppcheck.rc`: 调用 cppcheck 时的参数
+
+  并不是强制，但是希望相关插件参考使用。
