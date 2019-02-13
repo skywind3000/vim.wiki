@@ -22,7 +22,7 @@ https://github.com/vim/vim/issues/3573#issuecomment-433705924
 
   插件可以根据这个值，来做一些和项目相关的事情，比如在同一个项目内 grep，或者搜索文件，生成 tag。
 
-- 项目本地设置：
+- 本地设置：
 
   如果一个项目的 `.vimprj` 目录中存在 `local.vim`，那么打开任何该目录下面的文件，都会自动去 source 一下该 `local.vim`。
 
