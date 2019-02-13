@@ -9,16 +9,18 @@ https://github.com/vim/vim/issues/3573#issuecomment-433705924
 
   ```VimL
   set rootmarker=.vimprj
-      set rootmarker=.vscode
-      set rootmarker=.git
-      set rootmarker=.project
+  set rootmarker=.vscode
+  set rootmarker=.git
+  set rootmarker=.project
   ```
 
 - 项目根目录：
 
   从当前文件所在目录往上搜索，直到碰到存在 `rootmarker` 定义的目录名称，比如 `.vimprj`：
 
-      let v:projectroot = fnamemodify(find(&rootmarker, '.;'), ':h')
+  ```viml
+  let v:projectroot = fnamemodify(find(&rootmarker, '.;'), ':h')
+  ```
 
   每个文件再打开的时候由 vim 用上述方法自动搜索它所属的根目录，并且写到 `v:projectroot` 变量中（该变量每个 buffer 都不相同），如果找不到，就为空字符串。如果文件打开的时候没有找到 `.vimprj` 但是用户后来在文件所在目录创建了 `.vimprj` 文件夹，那么关闭再打开的时候这个值就有了。
 
@@ -41,14 +43,16 @@ https://github.com/vim/vim/issues/3573#issuecomment-433705924
 
   对于一个独立插件，并不需要最新版本的 vim 才能工作，如果是老版本的 vim，可以通过下面几句：
 
-      if !exists('g:rootmarker')
-          let g:rootmarker = exists('+rootmarker')? &rootmarker : ".vimprj"
-      endif
-      if !exists('v:projectroot')
-          let b:_project_root = fnamemodify(find(g:rootmarker, '.;'), ':h')
-      else
-          let b:_project_root = v:projectroot
-      endif
+  ```viml
+  if !exists('g:rootmarker')
+      let g:rootmarker = exists('+rootmarker')? &rootmarker : ".vimprj"
+  endif
+  if !exists('v:projectroot')
+      let b:_project_root = fnamemodify(find(g:rootmarker, '.;'), ':h')
+  else
+      let b:_project_root = v:projectroot
+  endif
+  ````
 
   进行初始化，进而在新老版本 vim 中支持同样一种约定，插件涉及到和项目相关的配置或者数据，应该放到 `.vimprj` 下面
 
@@ -59,9 +63,12 @@ https://github.com/vim/vim/issues/3573#issuecomment-433705924
       src/world.py
       src/module/xp.py
   
-  该文件不是必须的，如果不存在的话，相当于项目目录下面所有文件都属于 “项目文件”
+  该文件不是必须的，如果不存在的话，相当于项目目录下面所有文件都属于 “项目文件”，但是有些情况下项目目录内有很多无关的文件，但是用户常常希望对仅属于该项目的文件进行 grep ，其他文件不进行，那么该文件列表就可以控制各种搜索范围。
 
-  该文件不支持通配符（便于当作参数传给其他工具），但是可以由一些命令帮助快速添加。
+  该文件不支持通配符（便于当作参数传给其他工具），但是可以由一些命令帮助快速添加，比如快速从 git 仓库导出文件列表，或者按通配符添加文件列表
+
+  对于插件作者而言，并不一定强制使用该文件，但是知晓该文件的话，能够同其他同样知晓该文件的插件协同。
+
 
     
 - 约定文件：
