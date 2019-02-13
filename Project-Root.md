@@ -7,10 +7,12 @@ https://github.com/vim/vim/issues/3573#issuecomment-433705924
 - 默认配置目录：默认名字为 .vimprj (vim project) 短一点，命令行下面少打些字。
 - 配置目录的名称用户可以通过 `rootmarker` 配置项目修改：
 
-      set rootmarker=.vimprj
+  ```VimL
+  set rootmarker=.vimprj
       set rootmarker=.vscode
       set rootmarker=.git
       set rootmarker=.project
+  ```
 
 - 项目根目录：
 
