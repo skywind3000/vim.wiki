@@ -4,7 +4,7 @@ https://github.com/vim/vim/issues/3573#issuecomment-433705924
 
 ## 方案1：修改 Vim
 
-- 默认配置目录：默认名字为 .vimprj (vim project) 短一点，命令行下面少打些字。
+- 默认配置目录：默认名字为 `.vimprj` (vim project) 短一点，命令行下面少打些字。
 - 配置目录的名称用户可以通过 `rootmarker` 配置项目修改：
 
   ```VimL
