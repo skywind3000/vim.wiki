@@ -95,7 +95,7 @@ Like `.vscode/settings.json` in vscode, if there is a `settings.json` file locat
 }
 ```
 
-Each key/value pair in `settings.json` will be initialized as a buffer local setting.
+Each key/value pair in `settings.json` will be initialized as a buffer local setting. This can be done by a vimscript shipped with vim (like matchit.vim).
 
 ### Old vim compatibility
 
