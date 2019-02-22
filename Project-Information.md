@@ -39,6 +39,20 @@ set rootmarker=.git
 set rootmarker=.project
 ```
 
+By default, there will be an `.vimprj` folder (can be renamed by `set rootmarker=xxx`) in your project root directory:
+
+```
++- Project1/ +- .vimprj/
+|            +- src/ +- module1/
+|            |       +- module2/
+|            +- include/
++- Project2/ +- .vimprj/
+             +- src/
+             +- include/
+```
+
+Like vscode use a `.vscode` folder in every project root to store workspace settings. Plugins can put their project related configuration file in the `.vimprj` folder.
+
 ### Locating project root
 
 The project root of current file is the nearest parent directory with a folder named `.vimprj` (can be changed by set rootmarker=xxx) in it.
