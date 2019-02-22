@@ -1,4 +1,4 @@
-# Introducing VSCode's workspace mechanism for vim
+# Introducing VSCode's workspace mechanism
 
 ## Problem
 
@@ -44,6 +44,8 @@ project1
 ```
 
 The `.vscode` folder in vscode is used to store project local settings and it locates in the project root directory. Every file inside `project1` will use the settings defined in `.vscode/settings.json`. And the `.vscode` folder can be used to locate project root for current file.
+
+Similar to `.vscode`, this solution will start by defining a new `.vimprj` folder (the name is configurable).
 
 ### Root marker
 
