@@ -97,7 +97,7 @@ Like `.vscode/settings.json` in vscode, if there is a `settings.json` file locat
 
 Each key/value pair in `settings.json` will be initialized as a buffer local setting. 
 
-Alternative way for this is to create a `local.vim` in the `.vimprj` folder and will be sourced in `sandbox` for every file in the project.
+**Alternative way** for this is to create a `local.vim` in the `.vimprj` folder and will be sourced in `sandbox` for every file in the project.
 
 This can be done by a vimscript shipped with vim (like matchit.vim).
 
