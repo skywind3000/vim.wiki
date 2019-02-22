@@ -26,18 +26,25 @@ https://github.com/vim/vim/issues/3573#issuecomment-433705924
 
   插件可以根据这个值，来做一些和项目相关的事情，比如在同一个项目内 grep，或者搜索文件，生成 tag。
 
+  ```VimL
+  let v:projectname = (has('win32)' || has('win64'))? tolower(v:projectroot) : v:projectroot
+  ```
+
+  这是项目的名称，项目的唯一标识。
+
 - 本地设置：
 
-  如果一个项目的 `.vimprj` 目录中存在 `local.vim`，那么打开任何该目录下面的文件，都会自动去 source 一下该 `local.vim`。
+  如果一个项目的 `.vimprj` 目录中存在 `settings.json`，内容类似：
 
-- Buffer 变量：
+  ```json
+  {
+      "shiftwidth": 2,
+      "tabstop": 2,
+      "expandtab": false
+  }
+  ```
 
-  打开项目内的任何一个文件，一些 `b:_project_` 开头的变量会被初始化：
-
-  - `b:_project_root`: 等同于 `v:projectroot` 
-  - `b:_project_object`: 指向一个全项目共用的字典，可以保存项目相关的 key/value。
-
-  如果 vim 可以进一步修改的话，最好是提供 `p:` 开头的变量作用域。
+  那么打开任何该目录下面的文件，都会自动去加载一下该 `settings.json`，并用 setlocal 的方式设置成本地配置。
 
 - 老版本 Vim 的支持：
 
@@ -69,15 +76,3 @@ https://github.com/vim/vim/issues/3573#issuecomment-433705924
   该文件不支持通配符（便于当作参数传给其他工具），但是可以由一些命令帮助快速添加，比如快速从 git 仓库导出文件列表，或者按通配符添加文件列表
 
   对于插件作者而言，并不一定强制使用该文件，但是知晓该文件的话，能够同其他同样知晓该文件的插件协同，比如一些插件负责维护和展示项目文件列表，而另外一些插件负责读取和搜索。
-
-
-    
-- 约定文件：
-
-  项目的 `.vimprj` 下面还有一些约定配置文件：
-
-  - `ctags.rc`: 本项目生成 ctags 时候的命令行参数
-  - `gtags.rc`: 本项目生成 gtags 时候的命令行参数
-  - `cppcheck.rc`: 调用 cppcheck 时的参数
-
-  并不是强制，但是希望相关插件参考使用。
