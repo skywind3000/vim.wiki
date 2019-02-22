@@ -1,3 +1,5 @@
+# Introducing VSCode's workspace mechanism for vim
+
 ## Problem
 
 https://github.com/vim/vim/issues/3573#issuecomment-433705924
@@ -28,6 +30,21 @@ Plugins can have a place to store project-specific configurations:
 
 ## Solution
 
+Use something like vscode's `.vscode` folder:
+
+```
+project1
+├── include
+├── src
+│   ├── module1
+│   └── module2
+└── .vscode                  <- located in the project root directory
+    ├── settings.json        <- project-specific settings
+    └── tasks.json           <- how to "debug" this project or "build" this project
+```
+
+The `.vscode` folder in vscode is used to store project local settings and it locates in the project root directory. Every file inside `project1` will use the settings defined in `.vscode/settings.json`. And the `.vscode` folder can be used to locate project root for current file.
+
 ### Root marker
 
 Introduce a new option `rootmarker` for locating project root of current file, it defaults to `.vimprj` and can be set:
@@ -39,19 +56,7 @@ set rootmarker=.git
 set rootmarker=.project
 ```
 
-By default, there will be an `.vimprj` folder (can be renamed by `set rootmarker=xxx`) in your project root directory:
-
-```
-+- Project1/ +- .vimprj/
-|            +- src/ +- module1/
-|            |       +- module2/
-|            +- include/
-+- Project2/ +- .vimprj/
-             +- src/
-             +- include/
-```
-
-Like vscode use a `.vscode` folder in every project root to store workspace settings. Plugins can put their project related configuration file in the `.vimprj` folder.
+By default, there will be an `.vimprj` folder (can be renamed by `set rootmarker=xxx`) in your project root directory. Like vscode use a `.vscode` folder in every project root to store workspace settings. Plugins can put their project related configuration file in the `.vimprj` folder.
 
 ### Locating project root
 
