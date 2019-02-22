@@ -32,6 +32,15 @@ https://github.com/vim/vim/issues/3573#issuecomment-433705924
 
   这是项目的名称，项目的唯一标识。
 
+- 文件修饰符：
+
+  ```
+  %:j    - same as v:projectroot, project root directory of current buffer
+  %:i    - file path relative to current project root
+  ```
+
+  可以再命令行直接使用这些修饰符，也可以用 `expand('xxx')` 来展开他们。
+
 - 本地设置：
 
   如果一个项目的 `.vimprj` 目录中存在 `settings.json`，内容类似：
