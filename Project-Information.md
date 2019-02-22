@@ -105,3 +105,5 @@ src/module/xp.c
 ```
 
 This file is optional, if it doesn't exist, all files inside root directory will be considered as project files.
+
+If a plugin need generate ctags database for current project or need grep symbol in current project, the filelist can be used for that.
