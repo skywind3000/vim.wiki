@@ -49,4 +49,59 @@ A buffer-specific variable `v:project` is used to store the project root directo
 let v:projectroot = fnamemodify(find(&rootmarker, '.;'), ':h')
 ```
 
-If `.vimprj` can not be found in the parent directories, an empty string will be used.
+If `.vimprj` can not be found in the parent directories, an empty string will be used. For files already opened by vim, `v:projectroot` can be updated when you close the file and open again.
+
+**Plugins can use the same algorithm to calculate project root directory even if running in old vims.**
+
+### Modifiers
+
+```
+%:j    - same as v:projectroot, project root directory of current buffer
+%:i    - file path relative to current project root
+```
+
+These modifiers can be used in command line or passing to `expand(xxx)`.
+
+### Buffer local settings
+
+Like `.vscode/settings.json` in vscode, if there is a `settings.json` file located in `.vimprj` folder, it will be loaded when you open a file in this project:
+
+```json
+{
+    "shiftwidth": 2,
+    "tabstop": 2,
+    "expandtab": false
+}
+```
+
+Each key/value pair in `settings.json` will be initialized as a buffer local setting.
+
+### Old vim compatibility
+
+Plugins running in old vims can calculate project root themself:
+
+```VimL
+if !exists('g:rootmarker')
+    let g:rootmarker = exists('+rootmarker')? &rootmarker : ".vimprj"
+endif
+if !exists('v:projectroot')
+    let b:_project_root = fnamemodify(find(g:rootmarker, '.;'), ':h')
+else
+    let b:_project_root = v:projectroot
+endif
+```
+
+With this standard, even if running in old vims, plugin can get the project root directory of current file.
+
+### File list
+
+There can be a `.vimprj/filelist` file to describe the filelist in this project:
+
+```
+inc/interface.h
+src/hello.c
+src/world.c
+src/module/xp.c
+```
+
+This file is optional, if it doesn't exist, all files inside root directory will be considered as project files.
