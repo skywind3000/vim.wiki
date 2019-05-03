@@ -1,0 +1,17 @@
+
+
+[source,ruby]
+.app.rb
+----
+require 'sinatra'
+get '/hi' do
+ "Hello World!"
+end
+----
+
+
+[stem]
+++++
+sqrt(4) = 2
+++++
+
