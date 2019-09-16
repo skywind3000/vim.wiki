@@ -1,4 +1,4 @@
-我做了很多 vim 相关的插件/项目，下面是一些比较流行的：
+我做了一些 vim 相关的实用插件/项目，下面是一些比较流行的：
 
 - [asyncrun](https://github.com/skywind3000/asyncrun.vim)：异步运行 shell 命令，并把结果实时输出到下方的 quickfix 窗口。
 - [quickmenu](https://github.com/skywind3000/quickmenu.vim)：给 Vim 添加一个功能目录，解决很多快捷键容易被遗忘的问题。
