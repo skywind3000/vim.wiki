@@ -17,6 +17,11 @@
 - [Vim 8 中 C/C++ 符号索引：GTags 篇](https://zhuanlan.zhihu.com/p/36279445)
 - [Vim 8 中 C/C++ 符号索引：LSP 篇](https://zhuanlan.zhihu.com/p/37290578)
 
-欢迎捐助：
+请支持我的工作：
 
 ![](https://raw.githubusercontent.com/skywind3000/kcp/master/images/donation.png)
+
+BTC：3BnR27yJLjY93MgBk5eokWjAaZUdp6eL6S
+USDT：3BnR27yJLjY93MgBk5eokWjAaZUdp6eL6S
+ETH：0x61F1e7D9b6404bE6175D1E063e8B368BB54007d2
+PAX：0x61F1e7D9b6404bE6175D1E063e8B368BB54007d2
