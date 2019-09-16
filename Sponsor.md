@@ -11,4 +11,9 @@
 我也写过一些 Vim 相关文章，比如：
 
 - [如何在 Linux 下利用 Vim 搭建 C/C++ 开发环境?](https://www.zhihu.com/question/47691414/answer/373700711)
+- [用vim被人说装逼，怎么办?](https://www.zhihu.com/question/58488056/answer/175828246)
 - [VimScript 五分钟入门](https://github.com/skywind3000/awesome-cheatsheets/blob/master/languages/vimscript.md)
+- [Vim/Emacs 深度比较](https://www.zhihu.com/question/21393299/answer/137479868)
+- [Vim 8 中 C/C++ 符号索引：GTags 篇](https://zhuanlan.zhihu.com/p/36279445)
+- [Vim 8 中 C/C++ 符号索引：LSP 篇](https://zhuanlan.zhihu.com/p/37290578)
+
