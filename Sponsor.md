@@ -18,7 +18,6 @@
 - [argtextobj](https://github.com/skywind3000/vim/blob/master/site/argtextobj.vim)：给 Vim 添加 “函数参数” 文本对象，使用 via 选中参数，cia 改写当前参数，dia 删除参数。（这个项目是 fork 别人的，我修了一堆 bug）。
 - [indent-object](https://github.com/skywind3000/vim/blob/master/site/indent-object.vim)：给 Vim 添加 “缩进” 文本对象，使用 vii 选中同一层缩进层次的代码，这个项目也是在别人的基础上进行优化的。
 
-- 。
 
 我也写过一些 Vim 相关文章，比如：
 
