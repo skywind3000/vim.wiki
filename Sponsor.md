@@ -1,4 +1,4 @@
-我维护着不少 vim 相关的插件/项目，下面是一些比较流行的：
+我开发了不少 vim 相关的插件/项目，下面是一些比较流行的：
 
 - [asyncrun](https://github.com/skywind3000/asyncrun.vim)：异步运行 shell 命令，并把结果实时输出到下方的 quickfix 窗口。
 - [asynctasks](https://github.com/skywind3000/asynctasks.vim)：给 Vim 引入类似 vscode 的任务系统。
