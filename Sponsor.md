@@ -1,7 +1,11 @@
 我维护着不少 vim 相关的插件/项目，下面是一些比较流行的：
 
 - [asyncrun](https://github.com/skywind3000/asyncrun.vim)：异步运行 shell 命令，并把结果实时输出到下方的 quickfix 窗口。
+- [asynctasks](https://github.com/skywind3000/asynctasks.vim)：给 Vim 引入类似 vscode 的任务系统。
 - [vim-quickui](https://github.com/skywind3000/vim-quickui)：给 Vim 8.2 / NeoVim 0.4 及以上版本增加一套下拉目录系统和各类基础 ui 控件。
+- [vim-auto-popmenu](https://github.com/skywind3000/vim-auto-popmenu)：170行小脚本提供类似 YCM 的补全体验（字典/buffer补全）。
+- [vim-dict](https://github.com/skywind3000/vim-dict)：比较丰富的各种语言的词典数据，以及自动加载词典，包含英文 c40k 单词表。
+- [vim-terminal-help](https://github.com/skywind3000/vim-terminal-help)：终端使用小助手，更方便的使用内置终端。
 - [quickmenu](https://github.com/skywind3000/quickmenu.vim)：给 Vim 添加一个功能目录，解决很多快捷键容易被遗忘的问题。
 - [vim-preview](https://github.com/skywind3000/quickmenu.vim)：快速预览函数定义/原型，并且方便的再多个定义中切换预览。
 - [vim-keysound](https://github.com/skywind3000/vim-keysound)：在 Vim 中打字时播放音效，让你编程充满节奏感。
