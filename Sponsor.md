@@ -8,7 +8,7 @@
 - [vim-terminal-help](https://github.com/skywind3000/vim-terminal-help)：终端使用小助手，更方便的使用内置终端。
 - [gutentags-plus](https://github.com/skywind3000/gutentags_plus)：提供其他编辑器没有的 GNU Global 使用体验。
 - [vim-cppman](https://github.com/skywind3000/vim-cppman)：在 Vim 中直接查看 cppman/man pages，支持 windows。
-- [quickmenu](https://github.com/skywind3000/quickmenu.vim)：给 Vim 添加一个功能目录，解决很多快捷键容易被遗忘的问题。
+- [quickmenu.vim](https://github.com/skywind3000/quickmenu.vim)：给 Vim 添加一个功能目录，解决很多快捷键容易被遗忘的问题。
 - [vim-preview](https://github.com/skywind3000/quickmenu.vim)：快速预览函数定义/原型，并且方便的再多个定义中切换预览。
 - [vim-keysound](https://github.com/skywind3000/vim-keysound)：在 Vim 中打字时播放音效，让你编程充满节奏感。
 - [vim-init](https://github.com/skywind3000/vim-init)：轻量级 Vim 配置框架，全中文注释，教学用。
