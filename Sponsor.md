@@ -6,9 +6,12 @@
 - [vim-auto-popmenu](https://github.com/skywind3000/vim-auto-popmenu)：170行小脚本提供类似 YCM 的补全体验（字典/buffer补全）。
 - [vim-dict](https://github.com/skywind3000/vim-dict)：比较丰富的各种语言的词典数据，以及自动加载词典，包含英文 c40k 单词表。
 - [vim-terminal-help](https://github.com/skywind3000/vim-terminal-help)：终端使用小助手，更方便的使用内置终端。
+- [gutentags-plus](https://github.com/skywind3000/gutentags_plus)：提供其他编辑器没有的 GNU Global 使用体验。
+- [vim-cppman](https://github.com/skywind3000/vim-cppman)：在 Vim 中直接查看 cppman/man pages，支持 windows。
 - [quickmenu](https://github.com/skywind3000/quickmenu.vim)：给 Vim 添加一个功能目录，解决很多快捷键容易被遗忘的问题。
 - [vim-preview](https://github.com/skywind3000/quickmenu.vim)：快速预览函数定义/原型，并且方便的再多个定义中切换预览。
 - [vim-keysound](https://github.com/skywind3000/vim-keysound)：在 Vim 中打字时播放音效，让你编程充满节奏感。
+- [vim-init](https://github.com/skywind3000/vim-init)：轻量级 Vim 配置框架，全中文注释，教学用。
 - [argtextobj](https://github.com/skywind3000/vim/blob/master/site/argtextobj.vim)：给 Vim 添加 “函数参数” 文本对象，使用 via 选中参数，cia 改写当前参数，dia 删除参数。（这个项目是 fork 别人的，我修了一堆 bug）。
 - [indent-object](https://github.com/skywind3000/vim/blob/master/site/indent-object.vim)：给 Vim 添加 “缩进” 文本对象，使用 vii 选中同一层缩进层次的代码，这个项目也是在别人的基础上进行优化的。
 - [vim cheatsheet](https://github.com/skywind3000/awesome-cheatsheets/blob/master/editors/vim.txt)：全网最全的 Vim 中文速查表，同时面向菜鸟和老鸟（网上很多速查表都仅适合入门者，对有经验用户无价值）。
